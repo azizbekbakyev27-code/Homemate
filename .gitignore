@@ -10,3 +10,9 @@ desktop.ini
 # Temporary files
 *.log
 *.tmp
+
+# Files uploaded through the Add form
+uploads/
+
+# The listings database
+data/
