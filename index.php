@@ -1,5 +1,6 @@
 <?php
 require __DIR__ . '/lib.php';
+require __DIR__ . '/listing_form.php';
 
 $search = is_string($_GET['q'] ?? null) ? trim($_GET['q']) : '';
 $type = in_array($_GET['type'] ?? '', HOUSE_TYPES, true) ? $_GET['type'] : '';
@@ -11,6 +12,7 @@ try {
     error_log($exception->getMessage());
     $listings = null; // the database is not available
 }
+$user = current_user();
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -31,10 +33,8 @@ try {
         </a>
 
         <nav class="navbar">
-            <a href="#browse">Browse</a>
-            <a href="#add">Add</a>
-            <a href="#contact">Help Center</a>
-            </nav>
+            <?php nav_links(''); ?>
+        </nav>
 
     </header>
 
@@ -154,133 +154,17 @@ try {
  <!--------------------------------------------------------------------------------------------------->
     <section class="add" id="add">
         <h2 class="heading">Add</h2>
-        <form method ="POST" action= "result.php" enctype="multipart/form-data">
-            <table>
-                <!-- type -->
-                    <tr>
-                        <td>Type of House</td>
-                        <td><select name="type">
-                            <?php foreach (HOUSE_TYPES as $option): ?>
-                                <option><?= e($option) ?></option>
-                            <?php endforeach; ?>
-                        </select>
-                        </td>
-                    </tr>
-                <!-- end type -->
-
-                <!-- size -->
-                                <tr>
-                    <td>Size of House</td>
-                    <td><input type="text" name="size" placeholder="e.g. 120 m2" maxlength="100" required></td>
-                </tr>
-                <!-- end size -->
-
-                <!-- floor -->
-                <tr>
-                        <td>How many floors? </td>
-                        <td><select name="floor">
-                            <?php foreach (FLOOR_OPTIONS as $option): ?>
-                                <option><?= e($option) ?></option>
-                            <?php endforeach; ?>
-                        </select>
-                        </td>
-                    </tr>
-                <!-- end floor -->
-
-                <!-- room -->
-                    <tr>
-                        <td>How many rooms? </td>
-                        <td><select name="room">
-                            <?php foreach (ROOM_OPTIONS as $option): ?>
-                                <option><?= e($option) ?></option>
-                            <?php endforeach; ?>
-                        </select>
-                        </td>
-                    </tr>
-                <!-- end room -->
-
-                <!-- address -->
-                <tr>
-                    <td>Address</td>
-                    <td><textarea name="address" maxlength="500" required></textarea></td>
-                </tr>
-                <!-- end address -->
-
-                <!-- main facility -->
-                <tr>
-                    <td>Main Feature</td>
-                    <td> <label><input type="checkbox" name="facility_a" value="Living Room">Living Room</label>
-                    <label><input type="checkbox" name="facility_b" value="Bedroom">Bedroom</label>
-                    <label><input type="checkbox" name="facility_c" value="Bathroom">Bathroom</label>
-                    <label><input type="checkbox" name="facility_d" value="Dining Room">Dining Room</label>
-                    <label><input type="checkbox" name="facility_e" value="Kitchen">Kitchen</label>
-                    <label><input type="checkbox" name="facility_f" value="Storage Room">Storage Room</label>
-                    </td>
-                </tr>
-                <!-- end facility -->
-
-                <!-- facility -->
-                 <tr>
-                    <td>More Feature</td>
-                    <td> <label><input type="checkbox" name="facility_1" value="Garage">Garage</label>
-                    <label><input type="checkbox" name="facility_2" value="Balcony">Balcony</label>
-                    <label><input type="checkbox" name="facility_3" value="Garden">Garden</label>
-                    <label><input type="checkbox" name="facility_4" value="Swimming Pool">Swimming Pool</label>
-                    <label><input type="checkbox" name="facility_5" value="Gym">Gym</label>
-                    <label><input type="checkbox" name="facility_6" value="Home Theater">Home Theater</label>
-                    <label><input type="checkbox" name="facility_7" value="Walk-in Closet">Walk-in Closet</label>
-                    </td>
-                 </tr>
-                <!-- end facility -->
-
-                <!-- tech -->
-                 <tr>
-                    <td>Housing Technology</td>
-                    <td> <label><input type="radio" name="tech" value="Smart Home">Smart Home</label>
-                    <label><input type="radio" name="tech" value="Conventional Home">Conventional Home</label></td>
-                 </tr>
-                 <!-- end tech -->
-                 
-                <!-- description -->
-                <tr> 
-                    <td>House Description</td>
-                    <td><textarea name="description" maxlength="5000"></textarea></td>
-                </tr>
-                <!-- end description -->
-
-                <!-- photo -->
-                <tr>
-                <td>Upload Photo</td>
-                <td>
-                <input type="file" name="photo[]" accept="image/jpeg,image/png,image/gif,image/webp" multiple>
-                <small>JPG, PNG, GIF or WebP, up to 5 MB each</small>
-                <!-- "multiple" jika ingin memperbolehkan beberapa file -->
-                </td>
-                </tr>
-                <!-- end photo -->
-
-                <!-- video -->
-                <tr>
-                <td>Upload Video</td>
-                <td>
-                <input type="file" name="video" accept="video/mp4,video/webm,video/ogg,video/quicktime">
-                <small>MP4, WebM, OGG or MOV, up to 35 MB</small>
-                <!-- Hapus "multiple" jika hanya ingin memperbolehkan satu file -->
-                </td>
-                </tr>
-                <!-- end video -->
-
-              
-                <!-- price -->
-                <tr>
-                    <td>Price</td>
-                    <td><input type="text" name="price" placeholder="e.g. $500 per month" maxlength="100" required></td>
-                <!-- end price -->
-                </tr>
-            </table>
-            <button type="submit" name="Submit" value="Submit">Submit</button>
-            <button type="reset" name="Reset" value="Reset">Reset</button>
-        </form>
+        <?php if ($user): ?>
+            <?php listing_form(empty_listing(), 'result.php', 'Submit'); ?>
+        <?php else: ?>
+            <div class="add-signin">
+                <p>Create a free account to list your home. You can edit or delete your listings at any time.</p>
+                <p class="item-actions">
+                    <a class="btn" href="register.php?next=index.php%23add">Create account</a>
+                    <a class="btn" href="login.php?next=index.php%23add">Sign in</a>
+                </p>
+            </div>
+        <?php endif; ?>
     </section>
 
  <!--------------------------------------------------------------------------------------------------->

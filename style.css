@@ -72,8 +72,16 @@ header .logo i {
     margin-left: 1.5rem; 
     }
 
-    .navbar a:not(:last-child) {
-        margin-right: 3rem;
+    .navbar {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        justify-content: flex-end;
+        gap: 0.5rem 2rem;
+    }
+
+    .navbar a {
+        margin-left: 0;
     }
     
     .navbar a:hover{
@@ -589,9 +597,6 @@ resize: none;
     .navbar a{
         font-size: 1rem;
     }
-    .navbar a:not(:last-child){
-        margin-right: 0.5rem;
-    }
     .layout{
         flex-direction: column;
         padding: 9em 5% 3em;
@@ -731,4 +736,223 @@ resize: none;
     background-color: #000;
     color: #FFD700;
     overflow-x: auto;
+}
+
+/*------------------------------------------------------------------------------------------------*/
+/* Accounts, editing and admin extras */
+.nav-form {
+    display: inline;
+}
+
+.nav-form button {
+    padding: 0;
+    border: none;
+    border-bottom: 3px solid transparent;
+    background: none;
+    font: inherit;
+    font-size: 1.2rem;
+    font-weight: 500;
+    color: #feffff;
+    cursor: pointer;
+    transition: 0.3s ease-in-out;
+}
+
+.nav-form button:hover {
+    color: #ffd700;
+    border-bottom-color: #ffd700;
+}
+
+.badge {
+    display: inline-block;
+    min-width: 1.4em;
+    padding: 0.1em 0.5em;
+    border-radius: 1em;
+    background-color: #FFD700;
+    color: #1E1E2C;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-align: center;
+    vertical-align: middle;
+}
+
+.admin-item.is-new {
+    border-left: 3px solid #FFD700;
+    padding-left: 0.8rem;
+}
+
+.admin-item .badge {
+    margin-right: 0.4rem;
+}
+
+.item-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    flex-shrink: 0;
+}
+
+.detail .item-actions .btn,
+.detail .admin-bar .btn {
+    margin-top: 0;
+}
+
+.detail .item-actions {
+    margin-top: 2rem;
+}
+
+.detail .admin-item .item-actions {
+    margin-top: 0;
+}
+
+.detail .meta {
+    color: #c9c9d6;
+    font-size: 0.85rem;
+}
+
+/* Sign-in and sign-up forms */
+.auth {
+    max-width: 480px;
+}
+
+.auth label {
+    display: block;
+    margin-top: 1rem;
+    font-weight: 500;
+}
+
+.auth input {
+    display: block;
+    width: 100%;
+    margin-top: 0.4rem;
+    padding: 0.8rem;
+    font-size: 1rem;
+    border: 1px solid #ddd;
+    border-radius: 0.5em;
+}
+
+.auth .btn,
+.detail.auth .btn {
+    margin-top: 1.5rem;
+}
+
+.auth .switch {
+    margin-top: 1.5rem;
+}
+
+.auth .switch a,
+.add-signin a:not(.btn) {
+    color: #FFD700;
+}
+
+.auth .errors {
+    margin-top: 1rem;
+}
+
+/* Add section for visitors who are not signed in */
+.add-signin {
+    text-align: center;
+    padding-bottom: 2rem;
+}
+
+.add-signin .item-actions {
+    justify-content: center;
+    margin-top: 1.5rem;
+}
+
+/* Edit form */
+.page .add.edit {
+    margin-top: 0;
+}
+
+.current-photos {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+    gap: 0.8rem;
+}
+
+.add .current-photos label {
+    margin: 0;
+}
+
+.current-photos img {
+    height: 90px;
+    border-radius: 0.5em;
+}
+
+.current-photos span {
+    display: flex;
+    align-items: center;
+    font-size: 0.9rem;
+}
+
+.add table video {
+    max-height: 200px;
+    margin-bottom: 0.5rem;
+    border-radius: 0.5em;
+}
+
+.add button.danger,
+.detail .btn.danger {
+    background-color: #5c1a1a;
+    border-color: #5c1a1a;
+    color: #fff;
+}
+
+.add button.danger:hover {
+    background-color: #8a2424;
+    color: #fff;
+}
+
+.delete-listing {
+    margin-top: 1rem;
+    padding-top: 1rem;
+    border-top: 1px solid #333;
+    text-align: center;
+}
+
+.item-actions .btn,
+.add-signin .btn {
+    font-size: 1rem;
+}
+
+.add-signin .btn {
+    background-color: #004643;
+}
+
+.nav-form button {
+    text-decoration: underline;
+}
+
+@media (max-width: 1200px) {
+    .nav-form button {
+        font-size: 1rem;
+    }
+}
+
+/* Phones: the header scrolls away with the page instead of covering it */
+@media (max-width: 768px) {
+    header {
+        position: relative;
+        padding: 1em 5%;
+    }
+    html {
+        scroll-padding-top: 0;
+    }
+    .layout {
+        padding-top: 3em;
+    }
+    .page {
+        padding-top: 2rem;
+    }
+    .navbar {
+        justify-content: flex-start;
+        gap: 0.4rem 1.2rem;
+    }
+    .admin-item {
+        flex-direction: column;
+    }
+    .add {
+        margin-top: 3rem;
+    }
 }
