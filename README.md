@@ -2,7 +2,7 @@
 
 A real-estate listing website I made in my freshman year with PHP, HTML and CSS.
 
-I'm keeping it here to remember what kind of projects we were able to build as freshmen. I opened it again in December 2026, fixed it and finished the parts that didn't work, so the code on `main` is not the same as what I wrote back then.
+I'm keeping it here to remember what kind of projects we were able to build as freshmen. The idea and the design are still the same. When I opened it again in 2026, I fixed the parts that didn't work and added accounts and an admin page.
 
 **[See the original freshman version](https://github.com/azizbekbakyev27-code/Homemate/tree/eb69f16)**
 
