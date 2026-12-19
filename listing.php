@@ -28,6 +28,8 @@ page_start($listing['type']);
 <div class="detail">
     <?php if (isset($_GET['saved'])): ?>
         <p class="notice">Your listing was saved. It now appears in Browse.</p>
+    <?php elseif (isset($_GET['updated'])): ?>
+        <p class="notice">Your changes were saved.</p>
     <?php endif; ?>
 
     <h1><?= e($listing['type']) ?></h1>
@@ -56,7 +58,12 @@ page_start($listing['type']);
         <?php endforeach; ?>
     </dl>
 
-    <p><a class="btn" href="index.php#browse">Back to Browse</a></p>
+    <p class="item-actions">
+        <a class="btn" href="index.php#browse">Back to Browse</a>
+        <?php if (can_edit($listing)): ?>
+            <a class="btn" href="edit-listing.php?id=<?= (int) $listing['id'] ?>">Edit listing</a>
+        <?php endif; ?>
+    </p>
 </div>
 <?php
 page_end();
